@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DispatchLite · Electrical Engineering Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="logo"><i aria-hidden="true">∿</i>DispatchLite</strong>
+  <div class="group">
+    <button id="open">Load settings</button>
+    <input id="file" type="file" accept=".json" hidden>
+    <button id="config">Save settings</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="lead"><div><div class="eyebrow">Energy scheduling</div>
+    <h1>Which hours should a simulated battery serve?</h1><p>Plan a storage schedule with the same initial and final charge. Compare it with the cost of importing the load directly.</p></div></div>
+  <div class="layout">
+    <section class="card settings">
+      <div class="bar"><h2>Experiment</h2><button class="link" id="reset">Reset</button></div>
+      <label for="preset">Scenario</label><select id="preset"></select>
+      <form id="form">
+        <div id="controls"></div>
+        <button type="submit" class="primary">Run experiment <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="muted" id="status" role="status"></p>
+      <details><summary>Input guide</summary><p>Enter up to 168 hourly rows with no header. Each row contains nonnegative load, solar generation and grid price. Choose initial energy in steps of 0.25 kWh. The rate caps the change inside the storage device for each hour.</p></details>
+    </section>
+    <section class="panel">
+      <div id="error" role="alert" hidden></div>
+      <div id="results">
+        <div id="metrics"></div>
+        <article class="graph">
+          <div class="bar"><h2 id="plotTitle">Results</h2><select id="plot" aria-label="Plot"></select></div>
+          <div id="legend"></div>
+          <canvas id="canvas" tabindex="0" role="img" aria-label="Data plot. Use arrow keys to inspect the data or read the table below."></canvas>
+          <div id="cursor"></div>
+          <input type="range" min="0" value="0" id="point" aria-label="Inspect data row">
+        </article>
+        <p id="insight"></p>
+        <article class="card">
+          <div class="bar"><h2>Results</h2><div class="group">
+            <button id="json">JSON</button><button class="accent" id="save">Export CSV</button>
+          </div></div>
+          <div class="scroll"><table><thead id="header"></thead><tbody id="rows"></tbody></table></div>
+          <div class="bar pager"><span id="range"></span><div class="group">
+            <button id="prev">Previous</button><button id="next">Next</button></div></div>
+        </article>
+      </div>
+    </section>
+  </div>
+  <footer>DispatchLite · Local calculations · Educational simulation only · R. Navaneeth Kishore</footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body></html>

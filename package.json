@@ -1,0 +1,15 @@
+{
+  "name": "dispatchlite",
+  "private": true,
+  "version": "0.1.0",
+  "main": "model.js",
+  "license": "MIT",
+  "description": "Plan a storage schedule with the same initial and final charge. Compare it with the cost of importing the load directly.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node cli.js default.json"
+  }
+}
